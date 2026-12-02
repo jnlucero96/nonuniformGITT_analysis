@@ -1,0 +1,35 @@
+% =====================================================================
+% Frequency-Domain Design of Characterization Experiments for Modeling
+% Lithium Iron Phosphate Batteries
+%
+% IEEE Transactions on Industrial Electronics 
+%
+% Build:  latexmk -pdf main.tex
+%
+% \input (not \include) is used deliberately: \include forces a
+% \clearpage, which would break the continuous two-column flow.
+% =====================================================================
+\documentclass[journal]{IEEEtranTIE}
+
+\input{preamble}
+
+\begin{document}
+
+\input{sections/frontmatter}
+
+\input{sections/introduction}
+\input{sections/definitions}
+\input{sections/methodology}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/conclusion}
+\input{sections/appendix}
+\input{sections/acknowledgment}
+
+% References
+\bibliographystyle{Bibliography/IEEEtranTIE}
+\bibliography{Bibliography/IEEEabrv,Bibliography/LFP_bib}\ 
+
+\input{sections/biographies}
+
+\end{document}

@@ -1,0 +1,33 @@
+% Sec. II - Definitions and Notation
+\section{Definitions and Notation}
+\label{sec:definitions}
+
+The remainder of the paper uses the following definitions and results from signal processing.
+
+\textbf{Notation.} For a complex number $z$, $z^{*}$ denotes its complex conjugate and $\lvert z\rvert=\sqrt{zz^{*}}$ its modulus. 
+For any real number $q$, $\lfloor q\rfloor$ denotes the floor function, giving the largest integer not greater than $q$.
+
+\textbf{Discrete Fourier transform.} Let $x[k]=x(kT_s)$, $k=0,\dots,N-1$, be $N$ samples of a continuous-time signal $x(t)$, acquired at interval $T_s$, 
+that is, at frequency $f_s=1/T_s$.
+The non-normalized discrete Fourier transform (DFT) of these samples\footnote{The definition~\eqref{eq:dft} is consistent with the MATLAB \texttt{fft} convention.}
+is~\cite{oppenheim2010discrete,mathworksFFT}
+\begin{equation}
+	X[n] = \sum_{k=0}^{N-1} x[k]\,\exp(-j2\pi nk/N),
+	\qquad n = 0,\dots,N-1 ,
+	\label{eq:dft}
+\end{equation}
+where $j=\sqrt{-1}$ and adjacent spectral samples are separated by $\Delta f_s=f_s/N=1/(NT_s)$.
+
+\textbf{Total signal energy.} Parseval's theorem gives equivalent time- and frequency-domain expressions for the total signal energy~\cite{oppenheim2010discrete}:
+\begin{equation}
+	E = T_s \sum_{k=0}^{N-1} \left| x[k] \right|^{2}
+	= \frac{T_s}{N} \sum_{n=0}^{N-1} \left| X[n] \right|^{2} .
+	\label{eq:energy}
+\end{equation}
+For a voltage signal, $x = v$, the sum in~\eqref{eq:energy} approximates $\int \lvert v(t)\rvert^2\,dt$, and $E$ has units of $\mathrm{V^2\,s}$.
+
+\textbf{Nyquist--Shannon theorem.} Consider a band-limited signal $x(t)$, whose Fourier transform $X(f)$ is zero for $\lvert f\rvert > f_{\max}$.
+Samples of that signal taken at the sampling frequency $f_s$ determine the signal completely if $f_s \geq 2 f_{\max}$~\cite{shannon1949communication}, 
+that is, if the \emph{Nyquist frequency} $f_s/2$ is at least $f_{\max}$.
+The criterion of Section~\ref{sec:soc_resolution} is inspired by this theorem but does not aim to reconstruct the signal: 
+it retains a chosen fraction of the signal energy and returns the sampling frequency that this fraction requires.

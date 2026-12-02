@@ -1,0 +1,249 @@
+% Sec. III - Methodology
+\section{Methodology}
+\label{sec:methodology}
+
+Section~\ref{sec:soc_resolution} defines the frequency-domain criterion that selects the SOC interval of the GITT protocol, and Section~\ref{sec:identification} identifies a second-order ECM from the resulting GITT data.
+
+\subsection{Selection of the SOC interval}
+\label{sec:soc_resolution}
+
+The frequency-domain criterion sets the SOC interval of the GITT protocol from the spectrum of a low-rate discharge so that the GITT OCV retains a chosen fraction of the signal energy of the pOCV curve.
+The criterion has four steps, which Fig.~\ref{fig:schematics_methodology} follows.
+Step (I) obtains the pOCV curve over the SOC windows of interest from a low-rate discharge (Fig.~\ref{fig:schematics_methodology}(a), (b)).
+Step (II) obtains the energy of each frequency sample from the DFT of each mean-removed window (Fig.~\ref{fig:schematics_methodology}(c), (d)).
+Step (III) obtains, from the cumulative energy, the bandwidth $f_\alpha$ that holds the chosen fraction (Fig.~\ref{fig:schematics_methodology}(e)).
+Step (IV) converts $f_\alpha$ into a sampling frequency, an SOC interval and a GITT pulse duration by a Nyquist--Shannon rule (Fig.~\ref{fig:schematics_methodology}(f), (g)).
+
+In step (I), the input is a low-rate constant-current discharge, here at C/50, a rate low enough for the terminal voltage to stay close to the OCV.
+The SOC is obtained by coulomb counting~\eqref{eq:soc}, with the capacity measured by the C/50 test in place of that of the GITT test.
+Plotting voltage against SOC gives the pOCV curve. 
+The SOC windows $[0,4]\%$ and $[98,100]\%$, which contain the two steep regions, are chosen for further analysis.
+
+For an SOC window $[l,u]$, with lower bound $l$ and upper bound $u$, let $\tilde{v}_{[l,u]}[k]$, $k=0,\dots,N-1$, denote its $N$ pOCV samples (Fig.~\ref{fig:schematics_methodology}(b)).
+The mean-removed voltage (Fig.~\ref{fig:schematics_methodology}(c)) is
+\begin{equation}
+	v_{[l,u]}[k]
+	=
+	\tilde{v}_{[l,u]}[k]
+	-
+	\frac{1}{N}\sum_{i=0}^{N-1}\tilde{v}_{[l,u]}[i],
+	\qquad k=0,\dots,N-1 .
+	\label{eq:windowed_voltage}
+\end{equation}
+Each window is now a zero-mean sequence of $N$ samples.
+
+Step (II) takes the DFT~\eqref{eq:dft} of $v_{[l,u]}$, denoted $V_{[l,u]}$.
+Since $v_{[l,u]}$ is real-valued, its DFT has conjugate symmetry $$ V_{[l,u]}[N-n] = V_{[l,u]}^{*}[n], \qquad n=1,\dots,N-1, $$
+and therefore $\left|V_{[l,u]}[N-n]\right|=\left|V_{[l,u]}[n]\right|$. 
+The samples $n=0,\dots,M$, where $M=\lfloor N/2\rfloor$, thus contain all nonredundant frequencies. 
+
+The sample energy $e_{[l,u]}[n]$, the energy carried by frequency sample $n$ (Fig.~\ref{fig:schematics_methodology}(d)), is for even $N$~\cite{heinzel2002spectrum,mathworksFFT}
+\begin{equation}
+	e_{[l,u]}[n]= \frac{T_s}{N}
+	\begin{cases}
+		2\left| V_{[l,u]}[n] \right|^{2}, & n = 1,\dots,M-1 \\[2pt]
+		\left| V_{[l,u]}[M] \right|^{2}, & n = M = \tfrac{N}{2},
+	\end{cases}
+	\label{eq:bins_even}
+\end{equation}
+and for odd $N$
+\begin{equation}
+	e_{[l,u]}[n]
+	= \frac{2T_s}{N}\left| V_{[l,u]}[n] \right|^{2},
+	\qquad n = 1,\dots,M = \tfrac{N-1}{2}.
+	\label{eq:bins_odd}
+\end{equation}
+Mean removal~\eqref{eq:windowed_voltage} gives $e_{[l,u]}[0]=0$. 
+The energy of a sample $n$ that has a distinct conjugate partner $N-n$ is doubled, because the partner carries the same energy.
+For even $N$, the Nyquist sample $n = N/2$ is its own partner, since $N-N/2=N/2$, so it is counted once.
+For odd $N$, no DFT sample lies exactly at the Nyquist frequency $f_s/2$.
+The total window energy is
+\begin{equation}
+	E_{[l,u]} = \sum_{n=0}^{M} e_{[l,u]}[n] ,
+	\label{eq:etot}
+\end{equation}
+which equals the signal energy~\eqref{eq:energy} of $v_{[l,u]}$ by Parseval's theorem~\cite{oppenheim2010discrete}.
+The sample energies thus show how the signal energy of the window is distributed over frequency.
+
+\begin{figure}[!tp]
+    \centering
+    \includegraphics[width=1.00\linewidth]{method_overview_cell1_no_h.pdf}
+    \vspace{-0.65cm}
+    \caption{Pipeline to sample C/50 pOCV data to a given cumulative energy retention level.
+    Throughout, orange denotes the SOC window $[0,4]\%$ and green the SOC window $[98,100]\%$.
+	Step (I): (a) C/50 discharge voltage; (b) pOCV with the two analyzed SOC windows shaded.
+    Step (II): (c) mean-removed window voltages; (d) energy fraction of each frequency sample for $n\le12$.
+    Step (III): (e) cumulative energy fraction; the dashed line marks the $f_\alpha$ of the 0.5\% SOC interval.
+    Step (IV): (f) conversion of $f_\alpha$ into $\Delta\mathrm{SOC}_\alpha$; (g) discharge GITT OCV at the nominal 0.5\% (filled markers) and 2\% (open markers) SOC intervals.
+	}
+    \label{fig:schematics_methodology}
+\end{figure}
+
+In step (III), the criterion finds the frequency $f_\alpha$ below which a chosen fraction $\alpha \in (0, 1)$ of the window energy lies.
+The fraction of the window energy held by the samples up to $n$ is the cumulative energy fraction
+\begin{equation}
+	C[n] = \frac{1}{E_{[l,u]}} \sum_{i=0}^{n} e_{[l,u]}[i], \qquad n=0,\dots,M ,
+	\label{eq:cumulative_energy}
+\end{equation}
+where $C[0]=0$ and $C[M]=1$ (Fig.~\ref{fig:schematics_methodology}(e)).
+The first sample at which $C$ reaches $\alpha$ is
+\begin{equation}
+	n_\alpha = \min\left\{ n : C[n] \geq \alpha \right\}.
+	\label{eq:nalpha}
+\end{equation}
+Linear interpolation between $C[n_\alpha-1]$ and $C[n_\alpha]$, at adjacent frequencies separated by $\Delta f_s$, 
+gives the bandwidth $f_\alpha$ that holds the fraction $\alpha$
+\begin{equation}
+	f_\alpha = \left[n_\alpha - 1 + \frac{\alpha - C[n_\alpha-1]}{C[n_\alpha] - C[n_\alpha-1]}\right]\Delta f_s .
+	\label{eq:falpha}
+\end{equation}
+The bandwidth $f_\alpha$ is thus the narrowest band, starting at zero frequency, that holds the fraction $\alpha$ of the window energy.
+
+In step (IV), inspired by the Nyquist--Shannon theorem, the criterion sets the desired sampling frequency to twice this bandwidth
+\begin{equation}
+	f_{\mathrm{desired}} = 2 f_\alpha .
+	\label{eq:nyquist}
+\end{equation}
+
+The desired sampling frequency is then converted into an SOC interval (Fig.~\ref{fig:schematics_methodology}(f)).
+Let $c$ denote the C-rate of the low-rate discharge, in $\mathrm{h^{-1}}$, based on the nominal capacity known before protocol design; for the C/50 discharge, $c = 0.02~\mathrm{h^{-1}}$.
+Because the SOC rate is $c/3600$ per second, the sampling interval $T_{\mathrm{desired}}=1/f_{\mathrm{desired}}$ corresponds to an SOC interval of
+\begin{equation}
+	\Delta \mathrm{SOC}_\alpha 
+	= 
+	\frac{cT_{\mathrm{desired}}}{3600}
+	=
+	\frac{c}{3600\,f_{\mathrm{desired}}}
+	=
+	\frac{c}{7200\,f_\alpha}.
+	\label{eq:dsoc}
+\end{equation}
+
+In the GITT protocol, $\Delta \mathrm{SOC}_\alpha$ is achieved through applying current pulses of duration $T_{\mathrm{pulse}}$.
+Let $c_p$ denote the C-rate of the GITT pulses, in $\mathrm{h^{-1}}$; the GITT pulses here are applied at C/5, so $c_p = 0.2~\mathrm{h^{-1}}$.
+A constant-current pulse of magnitude $c_{p}$ and duration $T_{\mathrm{pulse}}$ then changes the SOC by $c_{p}T_{\mathrm{pulse}}/3600$.
+The pulse duration that achieves $\Delta \mathrm{SOC}_\alpha$ is therefore
+\begin{equation}
+	T_{\mathrm{pulse}}
+	=
+	\frac{3600\,\Delta \mathrm{SOC}_\alpha}{c_p}
+	=
+	\frac{c}{c_p f_{\mathrm{desired}}}
+	=
+	\frac{c}{2c_p f_\alpha}.
+	\label{eq:pulse_duration}
+\end{equation}
+A larger bandwidth $f_\alpha$ thus gives a finer SOC interval and a shorter pulse.
+With $c_p = 0.2~\mathrm{h^{-1}}$, nominal intervals of $\Delta \mathrm{SOC}_{\alpha} = 0.5\%$ (used in the 0\%--4\% and 98\%--100\% SOC regions) 
+and $\Delta \mathrm{SOC}_{\alpha} = 2\%$ 
+require $T_{\mathrm{pulse}} = 90$~s and $T_{\mathrm{pulse}} = 360$~s, respectively (Fig.~\ref{fig:schematics_methodology}(g)).
+The GITT OCV read at the end of each rest of this protocol is the OCV(SOC) that the ECM of Section~\ref{sec:identification} treats as known.
+
+\subsection{ECM identification procedure}
+\label{sec:identification}
+
+A second-order ECM is identified independently on each GITT pulse-and-relaxation segment (Fig.~\ref{fig:gitt_time}(b), inset).
+Its two RC branches reproduce the fast and slow relaxation stages (Section~\ref{sec:intro}).
+Identification proceeds in two stages.
+First, $R_0$ is read from the voltage step at the rising edge of each pulse.
+Then the four parameters of the two RC branches are fitted to the whole segment by particle swarm optimization (PSO).
+
+The model comprises the OCV, the ohmic resistance $R_0$, and the fast and slow RC branches $i\in\{1,2\}$, respectively.
+With the current taken positive on discharge ($I>0$), the discrete-time output of the model is
+\begin{equation}
+	\begin{aligned}
+		v[k] = {}& \mathrm{OCV}\big(\mathrm{SOC}[k]\big)
+		- R_0\big(\mathrm{SOC}[k]\big)\,I[k] - v_{RC,1}[k] - v_{RC,2}[k] ,
+	\end{aligned}
+	\label{eq:ecm_output}
+\end{equation}
+where $v[k]$ is the terminal voltage and $I[k]$ the current at sample $k$.
+Here, $\mathrm{OCV}(\cdot)$ is the GITT OCV of Section~\ref{sec:soc_resolution}, interpolated linearly in SOC.
+The OCV and $R_0$ are evaluated at the sample SOC, obtained by coulomb counting as
+\begin{equation}
+	\mathrm{SOC}[k+1]
+	=
+	\mathrm{SOC}[k]
+	-
+	\frac{\Delta t_k}{3600\,Q} I[k],
+	\label{eq:soc}
+\end{equation}
+where $\Delta t_k=t[k+1]-t[k]$.
+
+For the GITT test, $Q$ is the capacity that the test itself measures, in $\mathrm{Ah}$, so that SOC runs exactly from 1 to 0 over the test.
+Here, SOC is a fraction in $[0,1]$, reported in percent in the rest of the paper.
+The states 1 and 0 are those that Section~\ref{sec:experiments} defines by the upper and lower cutoffs:
+1 at the start of the GITT test and 0 at the end of its final step at 2.0~V.
+The cutoffs are terminal voltages under load and are not the OCV of these states.
+After the 3~h rest, the GITT OCV is 3.59~V at 100\% SOC and 2.40~V at 0\% SOC.
+
+Discretized under a zero-order hold on the current, the voltage $v_{RC,i}$ of RC branch $i$ evolves as
+\begin{equation}
+	\begin{aligned}
+		v_{RC,i}[k+1] &= \exp(-\Delta t_k/\tau_i)\, v_{RC,i}[k] \\
+		&\hspace{36pt} + R_i \left( 1 - \exp(-\Delta t_k/\tau_i) \right) I[k] ,
+	\end{aligned}
+	\label{eq:ecm_state}
+\end{equation}
+where $R_i$ and $\tau_i$ are the resistance and the time constant of RC branch $i$.
+
+\textbf{Ohmic resistance.} This work estimates $R_0$ from the rising edge, 
+where the current steps from zero to the positive discharge current (Fig.~\ref{fig:gitt_time}(a), inset).
+The falling-edge estimate differs little (\hyperref[sec:appendix]{Appendix}).
+Let $\bar{k}$ be the last pre-pulse sample, $\bar{I}=I[\bar{k}+1]>0$, 
+and $\Delta v_{\mathrm{ohm}}=v[\bar{k}+1]-v[\bar{k}]<0$ (Fig.~\ref{fig:gitt_time}(b), inset).
+At this ideal step, neither SOC nor the RC-branch capacitor voltages $v_{RC,i}$ can jump because both are dynamic states.
+Hence, the OCV and polarization terms are unchanged immediately across the edge.
+Within the ECM, only the algebraic ohmic term responds instantaneously, so $\Delta v_{\mathrm{ohm}}=-R_{0,\mathrm{rising}}\bar{I}$.
+The ohmic resistance is therefore
+\begin{equation}
+	R_{0,\mathrm{rising}} = -\frac{\Delta v_{\mathrm{ohm}}}{\bar{I}} .
+	\label{eq:r0}
+\end{equation}
+Since $\Delta v_{\mathrm{ohm}} < 0$ for a discharge pulse, $R_{0,\mathrm{rising}} > 0$.
+The resulting $R_{0,\mathrm{rising}}$ values are linearly interpolated over SOC to define the known function $R_0(\mathrm{SOC})$ used during polarization identification and in~\eqref{eq:ecm_output}.
+
+\textbf{Polarization parameters.} With OCV(SOC) and $R_0(\mathrm{SOC})$ treated as known functions, the remaining unknown parameters are $\theta=[R_1,\tau_1,R_2,\tau_2]^{\mathrm{T}}$.
+They are constant within each pulse-and-relaxation segment, over which the SOC changes by one SOC interval.
+PSO is a derivative-free global search, chosen because the cost is nonconvex in $\theta$.
+It identifies $\theta$ by minimizing the time-weighted voltage root-mean-square error
+\begin{equation}
+	\begin{aligned}
+		\min_{\theta} \quad
+		& \sqrt{\sum_{k=0}^{K} w_k
+			\big(v[k]-v^{\mathrm{meas}}[k]\big)^2} \\
+		\text{subject to:} \quad
+		& \eqref{eq:ecm_output},\ \eqref{eq:soc},\ \eqref{eq:ecm_state}, \\
+		& v_{RC,1}[0]=v_{RC,2}[0]=0, \\
+		& \theta \in \bm{\Theta}, \\
+		& \tau_2 \geq 4\tau_1 ,
+	\end{aligned}
+	\label{eq:lsq}
+\end{equation}
+where $k=0,\dots,K$ indexes the samples within a segment and $v^{\mathrm{meas}}[k]$ is the measured voltage.
+Because the cycler's timestamps are nonuniform (inset of Fig.~\ref{fig:gitt_time}(a), Section~\ref{sec:experiments}), 
+trapezoidal integration of the squared voltage error over the segment duration $T=t[K]-t[0]$ gives the normalized weights
+\begin{equation}
+	w_k =
+	\begin{cases}
+		\dfrac{\Delta t_0}{2T},
+		& k=0, \\[6pt]
+		\dfrac{\Delta t_{k-1}+\Delta t_k}{2T},
+		& k=1,\dots,K-1, \\[6pt]
+		\dfrac{\Delta t_{K-1}}{2T},
+		& k=K .
+	\end{cases}
+	.
+	\label{eq:weights}
+\end{equation}
+These weights sum to one, $\sum_{k=0}^{K}w_k=1$, so the cost is a time-normalized RMSE.
+A densely logged portion of a segment therefore does not count more merely because it contains more samples.
+
+Each segment begins after a long relaxation, so $v_{RC,1}[0]=v_{RC,2}[0]=0$ is assumed.
+Because $I[0]=0$ and the measured voltage at the first sample is the GITT OCV sample at 
+$\mathrm{SOC}[0]$, $v[0]=\mathrm{OCV}(\mathrm{SOC}[0])=v^{\mathrm{meas}}[0]$ for any $\theta$.
+
+The feasible set $\bm{\Theta}$ constrains the parameters to $R_i \in [10^{-4},10^{1}]~\Omega$ and $\tau_i \in [10^{0},10^{5}]~\mathrm{s}$.
+These bounds enforce positivity over a broad range.
+The constraint $\tau_2\geq4\tau_1$ keeps the time constants of the two RC branches at least a factor of four apart and in a fixed order, 
+so the labels of the RC branches cannot switch between adjacent segment-wise identifications.

@@ -1,0 +1,43 @@
+% Front matter: title, author block, abstract, keywords, running head.
+\title{Frequency-Domain Design of Characterization Experiments for Modeling Lithium Iron Phosphate Batteries}
+
+\author{
+	\vskip 1em
+	
+	Gabriele Marini, Joseph N. E. Lucero, Andrea Lanubile, and Simona Onori, \emph{Fellow, IEEE}
+
+	\thanks{
+		This work was supported by the U.S. Department of Energy (DOE), Office of Electricity (OE) under Award No. [Insert Award Number at Publication].
+		\emph{(Gabriele Marini and Joseph N. E. Lucero contributed equally.) (Corresponding author: Simona Onori.)}
+		Gabriele Marini, Andrea Lanubile, and Simona Onori are with the Department of Energy Science \& Engineering, Doerr School of Sustainability, Stanford University, Stanford, CA 94305 USA (e-mail: sonori@stanford.edu).
+		Joseph N. E. Lucero is with the Department of Chemistry, School of Humanities \& Sciences, Stanford University, Stanford, CA 94305 USA.
+	}
+}
+
+\maketitle
+	
+\begin{abstract}
+Experimental characterization methods developed for other lithium-ion chemistries are often applied directly to 
+lithium iron phosphate (LFP) batteries, without accounting for their particular voltage behavior. 
+Two features make equivalent-circuit model (ECM) identification difficult: an open-circuit voltage (OCV) 
+that varies very unevenly with state of charge (SOC), with steep gradients near the SOC limits and a wide plateau in between, 
+and a slow voltage relaxation after the current is interrupted. 
+In this work, we address these issues at the experimental design stage, 
+since model accuracy is ultimately limited by how well the data capture these chemistry-specific features. 
+First, we design a nonuniform galvanostatic intermittent titration technique (GITT) protocol by applying a 
+discrete Fourier transform to a pseudo-OCV curve and using a Nyquist-Shannon-inspired sampling criterion. 
+The resulting protocol uses 2\% SOC steps in the plateau region and 0.5\% steps near the SOC limits. 
+Second, because the voltage response shows two distinct timescales, we adopt a second-order ECM and identify 
+its SOC-dependent parameters from individual current pulses and the 3-h rest periods that follow. 
+The identified time constants are approximately 30 s and 3000 s, and the terminal voltage root-mean-square error 
+is below 1 mV over 74\% of the SOC range. 
+The experimental dataset is publicly available to support reproducibility and further work on LFP battery modeling.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Batteries, design of experiments, equivalent circuit model, Fourier transforms, lithium iron phosphate, 
+open circuit voltage, parameter estimation, state of charge.
+\end{IEEEkeywords}
+
+\markboth{IEEE TRANSACTIONS ON INDUSTRIAL ELECTRONICS}%
+{}

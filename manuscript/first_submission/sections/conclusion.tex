@@ -1,0 +1,17 @@
+% Sec. VI - Conclusion
+\section{Conclusion}
+\label{sec:conclusion}
+This paper presents a frequency-domain criterion that sets the SOC interval of a GITT protocol from a low-rate discharge, and uses the resulting non-uniform GITT test to identify a second-order ECM of an LFP cell.
+The criterion finds the bandwidth that holds a chosen fraction of the signal energy of the pOCV curve and converts it into an SOC interval through a Nyquist--Shannon rule.
+The fraction therefore sets the SOC interval, and with it the test time.
+Since the criterion needs only the pOCV curve of a low-rate discharge, it can be applied to other chemistries whose OCV varies at different rates across the SOC range.
+
+Applied to the LFP cell, the GITT protocol uses a 0.5\% SOC interval in the two steep regions and a 2\% interval across the plateau.
+At 0.5\%, the criterion retains 68.3\% and 66.6\% of the signal energy in the lower and upper SOC windows, against 38.9\% and 26.2\% at 2\%.
+Interpolation between samples spaced by 2\% would also deviate from the GITT OCV by up to 114.7~mV in the steep regions.
+The low retained energy at that interval thus agrees with its large interpolation error.
+This agreement suggests that the criterion can guide the choice of interval before the GITT test is run.
+
+The identified time constants have medians of 30~s and 2965~s.
+The two medians lie about two orders of magnitude apart, a separation that a single RC branch cannot represent.
+The identified ECM reproduces the measured voltage with a median RMSE of 0.85~mV.

@@ -1,0 +1,65 @@
+% Sec. IV - Experimental setup and procedures
+\section{Experimental setup and procedures}
+\label{sec:experiments}
+
+A fresh LFP cell of nominal capacity 3.0~Ah (Hakadi, 21700 cylindrical format) is characterized with an Arbin LBT22013 cycler 
+inside an Amerex IC150R thermal chamber regulated at a temperature of \SI{25}{\celsius} 
+at the Stanford Energy Control Lab~\cite{catenaro2021experimental}.
+The cell is cycled between the lower cutoff voltage of 2.0~V and the upper cutoff voltage of 3.65~V, 
+and these two cutoffs define 0\% and 100\% SOC (Section~\ref{sec:identification}).
+
+Each of the two discharge tests examined in this work starts from the fully charged state, 100\% SOC, reached by a constant-current--constant-voltage (CC--CV) charge to 3.65~V that ends when the current falls to 0.001~A.
+The two tests are:
+1) the C/50 test, a quasi-equilibrium discharge at 0.06~A until the voltage first reaches the lower cutoff (Fig.~\ref{fig:c50_time}),
+and 2) the GITT test, in discharge (Fig.~\ref{fig:gitt_time}).
+The charge GITT test, with the sign of the current reversed, is reported in the \hyperref[sec:appendix]{Appendix}.
+
+In the GITT test, the SOC interval of each pulse is set by its duration through~\eqref{eq:pulse_duration}.
+Every pulse is applied at C/5, or 0.6~A: a pulse of 90~s removes 0.5\% of the nominal capacity and a pulse of 360~s removes 2\%.
+The 360~s pulses give the coarse grid across the plateau region, and the 90~s pulses give the fine grid in the steep regions.
+SOC is counted on the measured capacity of 3.1397~Ah (Section~\ref{sec:identification}) rather than the nominal 3.0~Ah.
+On the measured capacity, the 90~s and 360~s pulses remove 0.48\% and 1.91\%, respectively, so the coarse grid ends at 8.23\% SOC instead of the nominal 4\%.
+The fine grid therefore covers 100\% to 98.09\% SOC at the top of the range and 8.23\% to 0\% at the bottom (Fig.~\ref{fig:schematics_methodology}(g)).
+Of the 68 pulses of the GITT test, 21 lie on the fine grid and 47 on the coarse grid.
+A 3~h rest follows every pulse, long enough for the voltage of an LFP cell to reach above 98\% of its steady-state OCV~\cite{theuerkauf2022characteristics}.
+When the voltage first reaches the lower cutoff, the final step of the test follows that rest.
+In this step, the cell is discharged again to 2.0~V, held at 2.0~V until the current falls to 0.001~A, and rested for another 3~h.
+The GITT test is logged every 0.1~s during the pulses and over the first 10~min of the rests between them, and every 1~s over the remaining 2~h~50~min (Fig.~\ref{fig:gitt_time}(a), inset).
+Section~\ref{sec:results} applies the criterion of Section~\ref{sec:soc_resolution} to the C/50 discharge and identifies the ECM of Section~\ref{sec:identification} from the GITT test.
+
+% \begin{table*}[!t]
+%     \renewcommand{\arraystretch}{1.3}
+%     \caption{Experimental protocol.}
+%     \label{tab:protocol}
+%     \centering
+%     \resizebox{\textwidth}{!}{%
+%     \begin{tabular}{p{0.11\textwidth} p{0.09\textwidth} p{0.40\textwidth} p{0.40\textwidth}}
+%     \hline\hline \\[-4mm]
+%     \multicolumn{1}{c}{\textbf{Stage}} &
+%     \multicolumn{1}{c}{\textbf{Rate}} &
+%     \multicolumn{1}{c}{\textbf{Sequence}} &
+%     \multicolumn{1}{c}{\textbf{Termination and rest}} \\[0.5ex]
+%     \hline
+%     Initial charge &
+%     C/5 (0.6~A) &
+%     Single constant-current--constant-voltage (CC--CV) charge, starting from the intermediate SOC at which the cell is received &
+%     CV hold at 3.65~V with 0.001~A exit current. No rest \\[1.0ex]
+%     Preconditioning &
+%     C/5 (0.6~A) &
+%     Three complete discharges interleaved with two complete charges &
+%     CV hold at each CC endpoint (3.65~V and 2~V) with 0.001~A exit current. No rest \\[1.0ex]
+%     Pseudo-OCV &
+%     C/50 (0.06~A) &
+%     One complete discharge, starting from the fully charged state reached by a CC--CV charge at the same rate &
+%     CV hold at 2~V with 0.001~A exit current, then a 3~h rest \\[1.0ex]
+%     GITT &
+%     C/5 (0.6~A) pulses &
+%     Graded train of discharge pulses, starting from the fully charged state:
+%     $4\times 90$~s pulses (covering 100\% to $\approx$98\% SOC),
+%     $47\times 360$~s pulses (covering the plateau),
+%     $90$~s pulses until the lower cutoff is reached (covering $\approx$8\% to 0\% SOC) &
+%     3~h rest after every pulse. On first reaching 2~V: 3~h rest, redischarge to 2~V, CV hold with 0.001~A exit current, 3~h rest \\[1.0ex]
+%     \hline\hline
+%     \end{tabular}%
+%     }
+% \end{table*}

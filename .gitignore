@@ -1,0 +1,49 @@
+# Raw data. Too large for GitHub: 3.7 GB, with single files above the
+# 100 MB limit of a push. data/processed is kept.
+/data/raw/
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+
+# Google Drive
+.tmp.driveupload/
+.tmp.drivedownload/
+
+# MATLAB
+*.asv
+*.autosave
+*.mex*
+slprj/
+codegen/
+matlab_crash_dump.*
+
+# LaTeX build products. main.bbl and main.pdf are kept.
+*.aux
+*.log
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~

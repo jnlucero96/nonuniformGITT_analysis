@@ -1,0 +1,88 @@
+\appendix
+\label{sec:appendix}
+
+The main text reports one cell in discharge, which this Appendix calls Cell~1.
+A second fresh cell of the same make, Cell~2, is characterized with the same equipment and at the same temperature.
+This Appendix adds the charge GITT test of Cell~1 to the discharge tests of the main text.
+That test is logged at the same rates as the discharge GITT test and is run between the same voltage limits, with the current reversed.
+
+\subsection*{The charge direction, on Cell~1}
+
+The charge and the discharge GITT OCV of Cell~1 differ over the whole SOC range (see Fig.~\ref{fig:appendix_differences}(a)).
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=1.00\linewidth]{appendix_differences_r0.pdf}
+    \caption{Direction-dependent OCV and ECM quantities of Cell~1, the sensitivity of $R_0$ to edge selection, and the SOC grids of the two cells at the top of the discharge.
+    (a) GITT OCV hysteresis of Cell~1: its charge GITT OCV minus its discharge GITT OCV, at the SOC of each sample of the charge GITT OCV.
+    (b) Ohmic resistance of Cell~1, estimated at the rising and falling current edges of the discharge and of the charge GITT tests.
+    (c) Polarization resistances and (d) time constants of Cell~1 in charge and in discharge, the final step of each test excluded.
+    (e) The discharge GITT OCV of Cell~2 over 97.5\%--100\% SOC, with the SOC positions of Cell~1's grid overlaid.
+    }
+    \label{fig:appendix_differences}
+\end{figure}
+Over 30\%--70\% SOC the charge GITT OCV lies 19.3~mV (median) above the discharge GITT OCV.
+
+Figure~\ref{fig:appendix_differences}(b) compares the discharge ohmic resistance estimated at the rising and falling current edges of the GITT test.
+The rising-edge estimate $R_{0,\mathrm{rising}}$, presented in the main text, uses the voltage drop when the current steps from zero to the positive discharge current.
+The falling-edge estimate $R_{0,\mathrm{falling}}$ is obtained analogously from the voltage recovery when the current returns to zero (see inset of Fig.~\ref{fig:gitt_time}(a)).
+Over most of the SOC range the two estimates nearly overlap.
+Across the full range, their medians are 36.2~m$\Omega$ and 37.0~m$\Omega$, respectively, and both rise near 0\% SOC, with the falling-edge estimate rising more strongly.
+The edge selection therefore changes $R_0$ little over most of the SOC range, so choosing $R_{0,\mathrm{rising}}$ for the model changes its ohmic term little there.
+Table~\ref{tab:rcstats_both} shows that the current direction changes the ohmic resistance little as well: the rising-edge median is 36.2~m$\Omega$ in both charge and discharge.
+
+The polarization parameters of the charge GITT test are identified as Sec.~\ref{sec:ecm_params} describes for the discharge GITT test, each direction with its own GITT OCV and its own $R_{0,\mathrm{rising}}$.
+In Fig.~\ref{fig:appendix_differences}(c), the polarization resistances rise toward 100\% SOC in charge and toward 0\% SOC in discharge.
+In Fig.~\ref{fig:appendix_differences}(d), the two time constants keep their two separate bands in both directions, one of tens of seconds and one of thousands of seconds.
+Table~\ref{tab:rcstats_both} gives their quantitative statistics.
+
+\begin{table}[!b]
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{2pt}
+\caption{Statistics of the identified parameters and of the voltage RMSE of each cell in both directions: tenth percentile $P_{10}$, median and ninetieth percentile $P_{90}$. $R_{0,\mathrm{rising}}$ covers every step of each GITT test, the final step included. The polarization parameters and the RMSE cover the pulse-and-relaxation segments, the final step excluded.}
+\label{tab:rcstats_both}
+\centering
+\footnotesize
+\begin{tabular}{l l c c c c c c}
+\hline\hline \\[-4mm]
+\multicolumn{1}{c}{\textbf{Quantity}} &
+\multicolumn{1}{c}{\textbf{Dir.}} &
+\multicolumn{3}{c}{\textbf{Cell 1}} &
+\multicolumn{3}{c}{\textbf{Cell 2}} \\
+\cline{3-5}\cline{6-8}
+ & & $P_{10}$ & Med. & $P_{90}$ & $P_{10}$ & Med. & $P_{90}$ \\[0.5ex]
+\hline
+$R_{0,\mathrm{rising}}$ [m$\Omega$] & ch.  &   35.1 &   36.2 &   40.2 &   39.2 &   40.8 &   44.6 \\
+                   & dis. &   35.2 &   36.2 &   39.2 &   39.7 &   40.9 &   44.7 \\
+$R_1$ [m$\Omega$]  & ch.  &   45.9 &   60.5 &  125.8 &   47.8 &   62.8 &  132.4 \\
+                   & dis. &   46.5 &   58.6 &   77.7 &   44.4 &   59.4 &   85.3 \\
+$R_2$ [m$\Omega$]  & ch.  &  185.3 &  277.9 & 1350.2 &  182.2 &  275.3 & 1420.9 \\
+                   & dis. &  184.4 &  264.3 & 1033.0 &  202.1 &  293.5 & 1129.4 \\
+$\tau_1$ [s]       & ch.  &     22 &     28 &     83 &     20 &     27 &     80 \\
+                   & dis. &     25 &     30 &     41 &     24 &     28 &     43 \\
+$\tau_2$ [s]       & ch.  &   2196 &   2673 &   3234 &   2100 &   2595 &   3145 \\
+                   & dis. &   2399 &   2965 &   3475 &   2368 &   2832 &   3592 \\
+RMSE [mV]          & ch.  &   0.72 &   0.87 &   1.19 &   0.75 &   0.90 &   1.32 \\
+                   & dis. &   0.71 &   0.85 &   1.06 &   0.40 &   0.89 &   1.11 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection*{A finer SOC interval at the top of the discharge, Cell~2 against Cell~1}
+
+Cell~2 is characterized with the protocol of Cell~1, with one difference:
+over the top of the discharge GITT test, from 100\% SOC, Cell~2 uses an SOC interval of 0.2\%, where Cell~1 uses an SOC interval of 0.5\%.
+On the criterion curve of Fig.~\ref{fig:freq_anal}(b), the 0.2\% SOC interval retains 82.2\% of the signal energy, against 66.6\% for the 0.5\% interval.
+The criterion applied to the C/50 discharge profile of Cell~2 returns essentially the same curves.
+The finer interval is therefore a different choice of retained cumulative energy fraction $\alpha$, not a difference
+between the criterion curves of the two cells.
+
+Panel (e) of Fig.~\ref{fig:appendix_differences} isolates the effect of the SOC interval from any difference between the cells.
+Cell~1's grid, with its SOC positions 0.5\% apart, is laid over the top of Cell~2's discharge GITT test, and the voltage at each position is read on the GITT OCV of Cell~2.
+The distance between the straight lines through those positions and the samples of the curve is therefore due to the grid alone.
+These straight lines miss the samples of Cell~2 by up to 23.2~mV, between the first two positions, where the OCV curve is steepest.
+
+The finer interval costs 8 more pulses, each followed by its 3~h rest, 24~h more in all.
+Its pulses are also shorter.
+On the twelve 36~s segments of the finer interval, the identification returns $R_2$ at 0.36--1.10~$\Omega$, against a median of 0.19~$\Omega$ on the five segments that follow down to 90\% SOC.
+On the four 90~s segments of Cell~1, the same resistance reaches 0.41~$\Omega$, against a median of 0.18~$\Omega$ on the segments that follow them.
+A 36~s pulse charges the slow RC branch to about 1.4\% of $R_2 I$, so the values on the shorter pulses of the finer interval may reflect weaker excitation of that RC branch rather than an inherent cell difference.

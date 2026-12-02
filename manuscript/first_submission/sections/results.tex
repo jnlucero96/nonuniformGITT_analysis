@@ -1,0 +1,145 @@
+% Sec. V - Results and discussion
+\section{Results and discussion}
+\label{sec:results}
+This section analyses the two discharge tests of Section~\ref{sec:experiments}.
+It first compares the GITT OCV of the non-uniform protocol with the pOCV curve and then reports the fraction of the signal energy that the frequency-domain criterion retains at the adopted 0.5\% interval.
+Finally, it reports the identified ECM parameters and how accurately the ECM reproduces the measured voltage.
+
+\subsection{Open-circuit voltage}
+\label{sec:ocv}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{ocv_experim_cell1.pdf}
+    \vspace{-0.30cm}
+    \caption{Open-circuit voltage of the cell in discharge.
+    The solid line with open circular markers is the GITT OCV, and the dashed line is the pOCV curve.
+    (a) The steep region at 0\%--4\% SOC.
+    (b) The full SOC range, with the three enlarged regions marked.
+    The inset enlarges the region at 38\%--59\% SOC, on the plateau.
+    (c) The steep region at 98\%--100\% SOC.
+    (d),(e) The regions of (a) and (c), comparing the GITT OCV sampled at 0.5\% SOC intervals (open circles) with the same curve subsampled at 2\% SOC intervals (filled squares).
+    Both sets of samples are connected by linear interpolation.
+    The vertical bar in each panel runs from the omitted 0.5\% sample farthest from the 2\% interpolant to the interpolant at the same SOC.}
+    \label{fig:ocv_experim}
+\end{figure*}
+
+The GITT OCV is the voltage read at the end of each rest, interpolated linearly in SOC.
+It has the characteristic LFP profile of the C/50 pOCV curve (Fig.~\ref{fig:ocv_experim}(b)).
+The C/50 test delivered 3.1380~Ah, nearly the same as the 3.1397~Ah of the GITT test, so the two tests share practically one SOC axis, and their curves can be compared at the same SOC.
+
+Although the C/50 pOCV preserves the overall shape of the GITT OCV, over 10\%--90\% SOC, the GITT OCV exceeds the pOCV by a median of $15.5$~mV (inset of Fig.~\ref{fig:ocv_experim}(b)).
+The pOCV remains consistently below the GITT OCV because of the residual overpotential at C/50.
+
+
+Relative to the samples obtained at 0.5\% SOC intervals, linear interpolation between samples spaced by 2\% SOC deviates by as much as 114.7~mV at 99.52\% SOC and 38.2~mV at 1.53\% SOC, as shown in Fig.~\ref{fig:ocv_experim}(d),(e).
+By contrast, sampling at 0.5\% SOC intervals reproduces the slopes visible in the pOCV curve (Fig.~\ref{fig:ocv_experim}(a),(c)).
+These results show why the protocol needs the finer interval in the steep regions.
+A 2\% grid there would misplace the GITT OCV by up to 114.7~mV, and the identification would absorb that error into the resistances and time constants (Section~\ref{sec:intro}).
+
+\subsection{Frequency analysis of the low-rate profile}
+\label{sec:freq_results}
+
+\begin{figure}[!b]
+    \centering
+    \includegraphics[width=1.00\linewidth]{freq_anal.pdf}
+    \vspace{-0.7cm}
+    \caption{Required SOC interval $\Delta \mathrm{SOC}_\alpha$ against the retained fraction $\alpha$ of the signal energy.
+    (a) The SOC window $[0,4]\%$.
+    (b) The SOC window $[98,100]\%$.
+    The dashed line in each panel marks the adopted 0.5\% SOC interval.}
+    \label{fig:freq_anal}
+\end{figure}
+
+For each retained fraction $\alpha$, Fig.~\ref{fig:freq_anal} reports the SOC interval $\Delta \mathrm{SOC}_\alpha$ that the criterion of Section~\ref{sec:soc_resolution} requires in the two SOC windows of the C/50 pOCV curve.
+
+In both SOC windows, $\Delta \mathrm{SOC}_\alpha$ decreases monotonically as $\alpha$ increases.
+At the 0.5\% SOC interval adopted in the protocol, the curves give $\alpha = 68.3\%$ in Fig.~\ref{fig:freq_anal}(a) and $\alpha = 66.6\%$ in Fig.~\ref{fig:freq_anal}(b).
+For comparison, applying the 2\% SOC interval used across the plateau to these windows would retain only $38.9\%$ in the lower window and $26.2\%$ in the upper window; the latter value lies below the plotted range of $\alpha$.
+These low retained fractions match the large interpolation errors of the 2\% grid in Section~\ref{sec:ocv}, whereas the 0.5\% interval, which retains about two-thirds, reproduces the slopes of the steep regions.
+This agreement suggests that the retained energy fraction, computed from the C/50 test alone, can guide the choice of SOC interval before the GITT test is run.
+
+\subsection{ECM dynamic parameters}
+\label{sec:ecm_params}
+
+\textbf{Ohmic resistance.} Equation~\eqref{eq:r0} treats each rising edge as an ideal step.
+The idealization holds because the cycler logs the voltage at 0.1~s intervals during current application, much shorter than the median fast time constant $\tau_1$ of 30~s identified below.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=1.00\linewidth]{r0_rc_combined_cell1.pdf}
+    \vspace{-0.7cm}
+    \caption{Ohmic resistance and polarization parameters of the second-order ECM of the cell.
+    (a) The ohmic resistance $R_{0,\mathrm{rising}}$ against SOC.
+    (b) The polarization resistances $R_i$ and (c) the time constants $\tau_i$, for RC branches $i = 1,2$.
+    Each polarization parameter is plotted at the SOC reached at the onset of its segment's pulse.
+    In (b) and (c) each RC branch has its own color and marker, with circles for the first RC branch and triangles for the second.
+    A narrow panel beside each map reports the distribution of the same values as a normalized histogram with the corresponding kernel density.
+    }
+    \label{fig:ecm_params}
+\end{figure}
+
+Over the whole SOC range, the median $R_{0,\mathrm{rising}}$ is 36.2~m$\Omega$, 
+with tenth and ninetieth percentiles of 35.2~m$\Omega$ and 39.2~m$\Omega$ (Fig.~\ref{fig:ecm_params}(a)).
+Individual estimates scatter because each value of $R_0$ is calculated from a single pair of voltage samples, 
+without averaging, so measurement noise and voltage quantization pass directly into the estimate.
+Nevertheless, $R_{0,\mathrm{rising}}$ decreases from 0\% to 80\% SOC, steeply near 0\% SOC.
+The narrow percentile range suggests that a constant ohmic resistance would serve over most of the SOC range, whereas near 0\% SOC the SOC-dependent $R_0(\mathrm{SOC})$ used here is needed.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.99\linewidth]{time_sim_res_cell1.pdf}
+    \vspace{-0.35cm}
+    \caption{Time-domain fit and voltage RMSE of the cell. 
+    (a)--(c) The measured voltage and the voltage simulated by the identified model, over three pulse-and-relaxation segments of the GITT test. 
+    The pulses of the three segments start at 
+    (a) 1.0\% SOC, near the lower end of the SOC range, 
+    (b) 48.4\% SOC, on the plateau, 
+    and (c) 99.5\% SOC, near the upper end. 
+    Each inset enlarges the pulse and the first part of the relaxation that follows it, and each panel gives the RMSE of its segment.}
+    \label{fig:time_sim_res}
+\end{figure*}
+
+\textbf{Polarization parameters.} The two RC branches separate more strongly in their time constants than in their resistances.
+In Fig.~\ref{fig:ecm_params}(b), the median $R_2$ exceeds the median $R_1$ by a factor of approximately 4.5, and $R_2$ remains above $R_1$ on every segment.
+Both polarization resistances rise steeply toward 0\% SOC and flatten toward 100\% SOC.
+
+The time constants occupy two distinct bands in Fig.~\ref{fig:ecm_params}(c): the median $\tau_1$ is 30~s and the median $\tau_2$ is 2965~s (Table~\ref{tab:rcstats}).
+The fast time constant is comparable to the 90~s and 360~s pulse durations.
+The slow time constant is comparable to the 3~h rest following each pulse.
+The rest equals 3.6 times the median $\tau_2$, so 97\% of the slow exponential decays within it.
+The persistent separation of the two time scales suggests that a first-order ECM with a single RC branch would not represent both dynamics.
+
+\begin{table}[!b]
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{2pt}
+\caption{Statistics of the polarization parameters and of the voltage RMSE of the cell over the 68 pulse-and-relaxation segments: tenth percentile $P_{10}$, median and ninetieth percentile $P_{90}$.}
+\label{tab:rcstats}
+\centering
+\footnotesize
+\begin{tabular}{p{0.30\linewidth} c c c}
+\hline\hline \\[-4mm]
+\multicolumn{1}{c}{\textbf{Quantity}} &
+\multicolumn{3}{c}{\textbf{Value}} \\
+\cline{2-4}
+ & $P_{10}$ & Med. & $P_{90}$ \\[0.5ex]
+\hline
+$R_1$ [m$\Omega$]  &   46.5 &   58.6 &   77.7 \\
+$R_2$ [m$\Omega$]  &  184.4 &  264.3 & 1033.0 \\
+$\tau_1$ [s]       &     25 &     30 &     41 \\
+$\tau_2$ [s]       &   2399 &   2965 &   3475 \\
+RMSE [mV]          &   0.71 &   0.85 &   1.06 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection{Identification accuracy}
+\label{sec:id_accuracy}
+The three segments of Fig.~\ref{fig:time_sim_res}(a)--(c) are reproduced with an RMSE between 0.55~mV and 1.09~mV.
+The RMSE stays below 1~mV on 52 of the 68 segments (Table~\ref{tab:rcstats}).
+
+Outside the two finely sampled SOC windows, the largest RMSE is 1.31~mV, at 67.5\% SOC.
+Over the whole GITT test, only the first and the last segments exceed 1.4~mV: 2.10~mV at 100\% SOC and 8.56~mV at 0.57\% SOC.
+Twenty independent optimizer runs returned the same result, which indicates that the second-order model cannot describe the last segment within
+the constraints $\bm{\Theta}$.
+These results show that, with the non-uniform GITT OCV as its OCV, the second-order ECM reproduces the measured voltage to about 1~mV over most of the SOC range, steep regions included.

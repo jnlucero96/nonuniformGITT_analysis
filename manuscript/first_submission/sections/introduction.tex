@@ -1,0 +1,114 @@
+% Sec. I - Introduction
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{L}{ithium} iron phosphate (LFP) batteries have been increasingly used in electric vehicles~\cite{IEA2026EV} 
+and in stationary grid storage, where they make up the majority of ongoing deployments of battery energy storage systems (BESSs)~\cite{IEA2024energy}.
+Their growing deployment increases the importance of accurate cell models for battery management systems (BMSs).
+A core BMS function is to estimate the state-of-charge (SOC), a measure of how much usable charge remains in the battery.
+Most model-based BMS estimation algorithms use an equivalent-circuit model (ECM) as the underlying model~\cite{plett2015battery}.
+The ECM parameters are calibrated from cell-level characterization experiments, 
+and the accuracy of model-based state estimation is limited by the predictive accuracy of the cell model~\cite{hu2019state}.
+
+An ECM contains a voltage source representing the open-circuit voltage (OCV), a series resistor, and one or more parallel 
+resistor-capacitor (RC) branches, which represent the dynamics of the polarization voltage~\cite{plett2015battery,nejad2016systematic}.
+Although these basic circuit elements are common across lithium-ion chemistries, 
+the experiments used to identify them must reflect the chemistry-specific voltage behavior of the cell. 
+LFP cells differ substantially from other lithium-ion chemistries~\cite{roscher2011dynamic}. 
+Conventional characterization settings do not account for two features of LFP:
+(1) the OCV changes sharply near the full charge and the full discharge, and
+(2) the terminal voltage continues to relax for hours after the current stops.
+Relaxation over hours is not unique to LFP~\cite{theuerkauf2022characteristics}.
+The slowest part of the relaxation toward the OCV, attributed to the phase transition of the LFP cathode, 
+can last far longer in LFP cells than in other chemistries~\cite{zhu2023modeling,thenaisie2024hystimator,fernando2024benchmark}.
+
+The OCV is the terminal voltage of a cell in thermodynamic equilibrium, with no current flowing, and it varies with the SOC.
+It can be measured by applying a current pulse that changes the SOC of the cell by a prescribed amount, 
+followed by a rest until the terminal voltage approaches equilibrium.
+The terminal voltage at the end of the rest is then taken as the OCV at the SOC reached.
+Repeated across the SOC range, this pulse-then-rest procedure is known as the galvanostatic intermittent titration technique (GITT)~\cite{nickol2020gitt,chien2023rapid}, 
+producing the OCV curve vs. SOC at discrete points~\cite{ha2024electrochemical}.  
+Linearly interpolating between the measured values from the experiment yields a lookup table referred to here as the \emph{GITT OCV}.
+An additional benefit of performing GITT is that the same data may also be used for ECM calibration~\cite{lebel2022lithium}.
+For that use, however, the SOC intervals in the GITT protocol must be small enough to resolve the actual shape of the underlying OCV curve.
+The ECM must also contain enough RC branches to reproduce the measured terminal-voltage dynamics.
+
+Conventional pulse-characterization procedures (e.g., hybrid pulse power characterization) typically use a uniform SOC interval of 10\% of the nominal capacity, 
+with each change of SOC followed by a rest, usually set to be $\approx$1~h~\cite{christophersen2015battery}.
+Conventional GITT protocols likewise use uniform SOC intervals of 5\% to 10\%~\cite{barai2019comparison}.
+Uniform SOC sampling is reasonable for lithium-ion battery chemistries such as nickel manganese cobalt (NMC), lithium cobalt oxide (LCO), 
+and nickel cobalt aluminum (NCA), since their OCV curves vary quasi-linearly across the SOC range~\cite{tran2021comparative}.
+Studies of these chemistries have therefore focused primarily on the model order~\cite{nikolian2018complete,tran2021comparative} 
+and on the parameter-fitting algorithm~\cite{plett2025linear}.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{c50_time_soc.pdf}
+    \vspace{-0.45cm}
+    \caption{Measured constant-current discharge at C/50. 
+    Upper axis: SOC~\eqref{eq:soc}. 
+    Black dashed lines are tangents to the measured curve. 
+    }
+    \label{fig:c50_time}
+\end{figure}
+
+Figure~\ref{fig:c50_time} shows a constant-current discharge at a C-rate of C/50, the rate at which the cell's nominal capacity would be discharged in 50~h.
+At this low rate, the terminal voltage is assumed to remain close to the true OCV,
+and the measured profile is referred to as a \emph{pseudo-open-circuit voltage (pOCV)} curve.
+
+The pOCV curve shows that voltage changes at markedly different rates across the SOC range (SOC on the upper axis of Fig.~\ref{fig:c50_time}).
+Across most of the range, from about 7\% to 98\% SOC, the voltage changes very little, forming the nearly flat region known as ``the plateau''~\cite{pozzato2022core,pozzato2024accelerating}, 
+where the local slope magnitude is 1.06 mV/h.
+Within a few percent of either SOC limit, however, the voltage changes sharply.
+These parts of the SOC range are referred to as the \emph{steep regions}.
+The local slope magnitudes are 1.83 V/h at 99.96\% SOC and 2.74 V/h at 0.21\% SOC, more than three orders of magnitude greater than on the plateau.
+
+This variation in slope across SOC makes the SOC interval between GITT sampling points an important experimental-design decision.
+In LFP, the conventional uniform intervals are typically comparable to, or larger than, the width of the steep regions, 
+so interpolation through the sampled points cannot reproduce the OCV variation there accurately.
+For the cell studied here, the GITT OCV typically changes by about 2~mV over a 5\% SOC interval on the plateau, 
+but by 754~mV between 0\% and 5\% SOC and by 258~mV between 95\% and 100\% SOC.
+A uniformly small interval would resolve the steep regions but would also oversample the plateau region.
+
+During parameter identification (Section~\ref{sec:identification}), the GITT OCV is used as the OCV of the model and treated as known, while the resistances and time constants 
+are identified so that the model reproduces the measured voltage under load.
+Thus, if the GITT OCV is inaccurate, its error is absorbed into the identified resistances and time constants.
+Adequate SOC sampling is therefore necessary both to represent the OCV accurately and to keep the error of the GITT OCV out of the identified resistances and time constants.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.98\linewidth]{gitt_time_profiles.pdf}
+    \caption{Measured discharge GITT test against time.
+    (a) Applied current, positive on discharge. The inset enlarges one pulse and the rest that follows it. 
+    The rising edge and the falling edge of the pulse are indicated. 
+    The signals are logged every 0.1~s during the pulse and the first 10~min of the rest that follows it (the gray shaded area, 960~s in total), and every 1~s for the remainder of the rest.
+    (b) Terminal voltage, with the same inset as (a). The two circles are the voltage samples on either side of the rising edge, 
+    and the voltage difference between them is $\Delta v_{\mathrm{ohm}}$. 
+    The orange shaded area covers one pulse-and-relaxation segment, from the rising edge to the end of the rest. 
+    The red cross is one sample of the GITT OCV.
+    }
+    \label{fig:gitt_time}
+\end{figure}
+
+For LFP cells, the voltage relaxation measured during GITT shows how many RC branches the ECM needs and which time scales they cover.
+After the current stops, the terminal voltage recovers in a fast stage lasting tens of seconds and a slow stage continuing for hours~\cite{theuerkauf2022characteristics}, as shown in the inset of Fig.~\ref{fig:gitt_time}(b).
+Consequently, a single RC branch with one time constant cannot reproduce both stages, which instead require two well-separated time constants.
+Because the pulses are much shorter than the slower time constant, the slow response is revealed during relaxation, and identifying it requires the model-fitting window to include the rest as well as the pulse~\cite{jorkesh2026soc}.
+
+Non-uniform SOC intervals have been set by judgment for an LFP cell~\cite{bialon2023hppc}, suggested for diagnostics~\cite{wind2024revisiting}, or chosen from an already-measured OCV curve~\cite{pillai2022open}.
+To the authors' knowledge, however, no GITT protocol derives its SOC interval, before the test, from a measured pOCV curve.
+
+This paper addresses how the SOC interval should vary across the SOC range to resolve the steep regions.
+A finer interval lengthens the test~\cite{petzl2013advancements,wind2024revisiting}, so the interval must balance the accuracy of the GITT OCV against the experimental time.
+This paper therefore makes two contributions.
+First, a frequency-domain criterion selects the SOC interval from a pOCV curve so that the GITT OCV retains a chosen fraction of the curve's signal energy.
+Second, a second-order ECM with SOC-dependent parameters is identified from the non-uniform GITT data.
+The two identified time constants remain separated by approximately two orders of magnitude, near 30~s and 3000~s. 
+The ECM reproduces the measured terminal voltage with a root-mean-square error (RMSE) below 1~mV over most of the SOC range.
+
+
+Section~\ref{sec:definitions} defines the notation, the discrete Fourier transform and the total signal energy, and states the Nyquist--Shannon theorem.
+Section~\ref{sec:methodology} presents the selection of the SOC interval and the ECM identification procedure.
+Section~\ref{sec:experiments} describes the cell, the test equipment and the test protocol.
+Section~\ref{sec:results} reports the GITT OCV, the SOC intervals required in the steep regions, the identified ECM parameters and the voltage accuracy of the identified model.
+Section~\ref{sec:conclusion} concludes the paper.

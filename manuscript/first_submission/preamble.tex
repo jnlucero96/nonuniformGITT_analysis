@@ -1,0 +1,43 @@
+% Preamble: package loads, listings style, graphics path, colour definitions.
+% Included by main.tex before \begin{document}.
+
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{picinpar}
+\usepackage{amsmath}
+\usepackage{etoolbox}
+\AtBeginEnvironment{equation}{\small}
+\usepackage{bm}
+\usepackage{url}
+\usepackage[nocheckfootnote]{flushend}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage{soul}
+\usepackage{multirow}
+\usepackage{pifont}
+\usepackage{color}
+\usepackage{alltt}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=red]{hyperref}
+\usepackage{enumerate}
+\usepackage{siunitx}
+\usepackage{gensymb}
+\usepackage{breakurl}
+\usepackage{epstopdf}
+\usepackage{pbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\lstset{
+  language=Matlab,
+  basicstyle=\scriptsize\ttfamily,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{black!55}\itshape,
+  numbers=left, numberstyle=\tiny\color{black!55}, numbersep=6pt,
+  frame=single, framerule=0.4pt, rulecolor=\color{black!35},
+  breaklines=true, columns=fullflexible, showstringspaces=false,
+  aboveskip=4pt, belowskip=4pt, xleftmargin=12pt
+}
+
+\graphicspath{ {../../figures/} }
+\definecolor{limegreen}{rgb}{0.2, 0.8, 0.2}
+\definecolor{forestgreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{greenhtml}{rgb}{0.0, 0.5, 0.0}
